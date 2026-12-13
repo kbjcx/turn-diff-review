@@ -1,0 +1,176 @@
+{
+  "manifestVersion": 2,
+  "id": "turn-diff-review",
+  "name": "Turn Diff Review",
+  "version": "0.1.0",
+  "description": "Inspect per-turn AI conversation diffs, add line/file/turn review annotations with suggested edits, send structured feedback to agents, and archive sessions with instant disk cleanup.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.291"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "turn-diff-review",
+        "title": "Turn Diff",
+        "icon": "branch",
+        "entry": "panel/index.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "turn-diff-viewer",
+        "title": "Turn Diff Viewer",
+        "extensions": [".turn-diff"],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "text",
+        "frame": "isolated"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "summary",
+        "text": "Turn Diff",
+        "icon": "branch",
+        "tone": "neutral",
+        "tooltip": "Turn Diff Review — Click to toggle sidebar",
+        "command": "toggleSidebar"
+      }
+    ],
+    "commands": [
+      {
+        "id": "toggleSidebar",
+        "title": "Turn Diff: Toggle Sidebar",
+        "when": "global"
+      },
+      {
+        "id": "openDiffTab",
+        "title": "Turn Diff: Open Diff Viewer Tab",
+        "when": "workspace"
+      },
+      {
+        "id": "checkpoint",
+        "title": "Turn Diff: Capture Manual Checkpoint",
+        "when": "workspace"
+      },
+      {
+        "id": "archive",
+        "title": "Turn Diff: Archive Current Session (Clear Diffs)",
+        "when": "workspace"
+      },
+      {
+        "id": "clearArchivedDiffs",
+        "title": "Turn Diff: Clear All Archived Diff Caches",
+        "when": "global"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "agent.status.changed" }
+    ],
+    "hooks": [
+      { "event": "agent.tool.after" }
+    ],
+    "settings": [
+      {
+        "key": "captureMode",
+        "title": "Snapshot Capture Mode",
+        "description": "Automatically capture turn diffs when an agent finishes a turn, or only on manual checkpoint.",
+        "type": "string",
+        "default": "auto",
+        "enum": ["auto", "manual"],
+        "enumLabels": ["Automatic (on agent turn end)", "Manual checkpoints only"]
+      },
+      {
+        "key": "treatBlockedAsTurnEnd",
+        "title": "Treat Blocked State as Turn End",
+        "description": "Whether waiting for tool approval (blocked) should finalize the current turn.",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "debounceMs",
+        "title": "Turn End Debounce (ms)",
+        "description": "Wait time after an agent stops before capturing the turn snapshot.",
+        "type": "integer",
+        "default": 1500,
+        "minimum": 200,
+        "maximum": 15000
+      },
+      {
+        "key": "defaultDiffViewMode",
+        "title": "Default Diff View Layout",
+        "description": "Default layout used in the Turn Diff Viewer editor tab.",
+        "type": "string",
+        "default": "split",
+        "enum": ["split", "unified"],
+        "enumLabels": ["Side-by-Side (Split)", "Unified (Single Column)"]
+      },
+      {
+        "key": "autoMarkViewedOnSwitch",
+        "title": "Auto-Mark Previous File as Viewed on Switch",
+        "description": "Automatically mark the previously opened file as Viewed when switching to another file.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "sendMode",
+        "title": "Terminal Send Mode",
+        "description": "Send feedback immediately (press Enter), or paste into the terminal input for confirmation.",
+        "type": "string",
+        "default": "send-immediately",
+        "enum": ["send-immediately", "paste-only"],
+        "enumLabels": ["Send immediately (press Enter)", "Paste into input (confirm before sending)"]
+      },
+      {
+        "key": "clearDiffOnArchiveDefault",
+        "title": "Clear Diff Files on Archive by Default",
+        "description": "Pre-select clearing stored diff/blob files when archiving a session (keeps summary and annotations).",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "cleanupOnWorkspaceRemove",
+        "title": "Auto-Clean Cache When Worktree Removed",
+        "description": "Automatically delete cached diff files and metadata when a worktree is removed from Orca.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "ignorePatterns",
+        "title": "Extra Ignore Patterns",
+        "description": "Additional path globs to skip when capturing snapshots (one per line, e.g. *.lock or dist/**).",
+        "type": "string",
+        "default": "",
+        "multiline": true,
+        "placeholder": "pnpm-lock.yaml\ndist/**"
+      },
+      {
+        "key": "promptTemplate",
+        "title": "Feedback Prompt Header",
+        "description": "Custom header prepended when sending review annotations back to an agent.",
+        "type": "string",
+        "default": "Please review and address the following code review annotations:",
+        "multiline": true
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "terminal:send" },
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "notifications:show" },
+    { "kind": "history:read" }
+  ]
+}

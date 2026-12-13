@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turn Diff Review</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-title-row">
+          <div class="workspace-meta">
+            <span id="workspace-name" class="workspace-name">Turn Diff</span>
+            <span id="workspace-branch" class="branch-pill" hidden></span>
+          </div>
+          <div class="topbar-actions">
+            <button id="btn-checkpoint" type="button" class="btn btn-ghost btn-xs">+ Checkpoint</button>
+            <button id="btn-archive" type="button" class="btn btn-secondary btn-xs">Archive</button>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Session view">
+          <button
+            id="tab-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="tab-btn is-active"
+          >
+            <span id="tab-active-label">Active</span>
+          </button>
+          <button
+            id="tab-archived"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="tab-btn"
+          >
+            <span id="tab-archived-label">Archived</span>
+            <span id="archived-count" class="count-pill">0</span>
+          </button>
+          <span id="cache-size-label" class="cache-size-label"></span>
+        </div>
+      </header>
+
+      <div id="toast-banner" class="toast-banner" hidden aria-live="polite"></div>
+
+      <main id="main-content" class="main-content">
+        <div id="initial-loading" class="empty-box">Loading…</div>
+      </main>
+    </div>
+
+    <dialog id="archive-dialog" closedby="any" aria-labelledby="archive-dialog-title">
+      <h1 id="archive-dialog-title" class="dialog-title">Archive Current Session</h1>
+      <p id="archive-dialog-stats" class="dialog-stats"></p>
+      <p id="archive-dialog-warning" class="dialog-warning" hidden></p>
+
+      <label id="archive-title-label" class="field-label" for="archive-title-input">Archive name (optional)</label>
+      <input
+        id="archive-title-input"
+        type="text"
+        class="text-input"
+        placeholder=""
+      />
+
+      <fieldset class="radio-fieldset">
+        <legend id="archive-legend" class="field-label">Diff Cache Cleanup Policy</legend>
+        <label class="radio-card">
+          <input type="radio" name="archive-mode" value="archive-clear-diff" checked />
+          <div class="radio-card-body">
+            <strong id="archive-mode-clear-title"></strong>
+            <span id="archive-mode-clear-desc"></span>
+          </div>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="archive-mode" value="archive-keep-diff" />
+          <div class="radio-card-body">
+            <strong id="archive-mode-keep-title"></strong>
+            <span id="archive-mode-keep-desc"></span>
+          </div>
+        </label>
+        <label class="radio-card radio-card-danger">
+          <input type="radio" name="archive-mode" value="delete-all" />
+          <div class="radio-card-body">
+            <strong id="archive-mode-delete-title"></strong>
+            <span id="archive-mode-delete-desc"></span>
+          </div>
+        </label>
+      </fieldset>
+
+      <form method="dialog" class="dialog-actions">
+        <button id="archive-cancel-btn" type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+        <button id="archive-confirm-btn" type="submit" value="confirm" class="btn btn-primary">Confirm</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

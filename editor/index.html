@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turn Diff Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="editor-app" class="editor-shell">
+      <header class="editor-topbar">
+        <div class="topbar-left">
+          <span id="ed-ws-name" class="ws-title">Turn Diff Viewer</span>
+          <span id="ed-branch" class="pill" hidden></span>
+          <span id="ed-session-badge" class="pill pill-accent pill-truncate" hidden></span>
+        </div>
+
+        <div class="topbar-center">
+          <div id="ed-scope-bar" class="seg-group" role="group" aria-label="Diff scope"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="seg-group" role="group" aria-label="Diff layout">
+            <button id="btn-mode-split" type="button" class="seg-btn is-active">Side-by-Side</button>
+            <button id="btn-mode-unified" type="button" class="seg-btn">Unified</button>
+          </div>
+          <button id="btn-turn-comment" type="button" class="btn btn-ghost btn-xs">+ Turn note</button>
+          <button id="btn-checkpoint" type="button" class="btn btn-secondary btn-xs">+ Checkpoint</button>
+        </div>
+      </header>
+
+      <div id="ed-toast" class="toast-banner" hidden aria-live="polite"></div>
+
+      <main id="ed-canvas" class="editor-canvas">
+        <div id="ed-initial-loading" class="empty-box">Loading Turn Diff…</div>
+      </main>
+
+      <footer id="ed-footer" class="editor-footer" hidden></footer>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
