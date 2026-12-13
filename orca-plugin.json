@@ -4,7 +4,26 @@
   "name": "Turn Diff Review",
   "version": "0.1.0",
   "description": "Inspect per-turn AI conversation diffs, add line/file/turn review annotations with suggested edits, send structured feedback to agents, and archive sessions with instant disk cleanup.",
+  "author": {
+    "name": "kbjcx",
+    "url": "https://github.com/kbjcx"
+  },
+  "repository": "https://github.com/kbjcx/turn-diff-review",
+  "homepage": "https://github.com/kbjcx/turn-diff-review",
   "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Turn Diff Review plugin showing the per-turn diff viewer tab and sidebar timeline inside Orca"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-review.png",
+      "alt": "Turn Diff Review editor tab with syntax-highlighted diff, inline review controls, Approve button, and Turn Diff sidebar timeline",
+      "caption": "Inspect per-turn AI diffs, add multi-line review annotations, send feedback to agents, and archive with instant cleanup.",
+      "theme": "light"
+    }
+  ],
   "engines": {
     "orca": ">=1.4.291"
   },
