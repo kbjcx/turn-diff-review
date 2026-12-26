@@ -1310,12 +1310,12 @@ function renderSplitDiffTable(diff: FileDiffPayload, sess: SessionRecord): HTMLE
 
     const splitRows = alignHunkToSplitRows(hunk.lines)
     for (const row of splitRows) {
-      const tr = el('tr')
+      const tableRow = el('tr')
 
       const renderHalf = (cell: SplitCell | null, side: DiffSide, isLeft: boolean) => {
         const divider = isLeft ? ' split-divider' : ''
         if (!cell) {
-          tr.append(
+          tableRow.append(
             el('td', { className: 'diff-cell-num cell-empty' }),
             el('td', { className: 'diff-cell-plus cell-empty' }),
             el('td', { className: `diff-cell-code cell-empty${divider}` })
@@ -1355,12 +1355,12 @@ function renderSplitDiffTable(diff: FileDiffPayload, sess: SessionRecord): HTMLE
         const wordCls = side === 'old' ? 'word-del' : 'word-add'
         codeTd.append(renderInlineSpans(cell.spans, filePath, wordCls))
 
-        tr.append(numTd, plusTd, codeTd)
+        tableRow.append(numTd, plusTd, codeTd)
       }
 
       renderHalf(row.left, 'old', true)
       renderHalf(row.right, 'new', false)
-      tbody.append(tr)
+      tbody.append(tableRow)
 
       // Inline annotations & composer anchored to either side of this row
       const matchingAnns = lineAnns.filter((a) => {
